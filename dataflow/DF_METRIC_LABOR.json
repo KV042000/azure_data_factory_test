@@ -3,87 +3,11 @@
 	"properties": {
 		"type": "MappingDataFlow",
 		"typeProperties": {
-			"sources": [
-				{
-					"dataset": {
-						"referenceName": "metricbyjob",
-						"type": "DatasetReference"
-					},
-					"name": "metricbyjob"
-				},
-				{
-					"dataset": {
-						"referenceName": "metricbyemp",
-						"type": "DatasetReference"
-					},
-					"name": "source1"
-				}
-			],
+			"sources": [],
 			"sinks": [],
 			"transformations": [],
 			"scriptLines": [
-				"source(output(",
-				"          restaurantGuid as string,",
-				"          businessDate as integer,",
-				"          regularHours as double,",
-				"          overtimeHours as double,",
-				"          totalHours as double,",
-				"          regularCost as double,",
-				"          overtimeCost as double,",
-				"          totalCost as double,",
-				"          netSalesAmount as string,",
-				"          grossSalesAmount as string,",
-				"          netSalesPerEmployeeHour as string,",
-				"          grossSalesPerEmployeeHour as string,",
-				"          totalCostPerNetSales as double,",
-				"          totalCostPerGrossSales as double,",
-				"          jobGuid as string,",
-				"          jobTitle as string,",
-				"          jobCode as string,",
-				"          employeeGuid as string,",
-				"          employeeFirstName as string,",
-				"          employeeLastName as string,",
-				"          employeeChosenName as string,",
-				"          restaurantName as string,",
-				"          restaurantLocationName as string,",
-				"          restaurantLocationCode as string,",
-				"          ExtractionTime as string",
-				"     ),",
-				"     allowSchemaDrift: true,",
-				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false,",
-				"     documentForm: 'documentPerLine') ~> metricbyjob",
-				"source(output(",
-				"          restaurantGuid as string,",
-				"          businessDate as integer,",
-				"          regularHours as double,",
-				"          overtimeHours as double,",
-				"          totalHours as double,",
-				"          regularCost as double,",
-				"          overtimeCost as double,",
-				"          totalCost as double,",
-				"          netSalesAmount as string,",
-				"          grossSalesAmount as string,",
-				"          netSalesPerEmployeeHour as string,",
-				"          grossSalesPerEmployeeHour as string,",
-				"          totalCostPerNetSales as double,",
-				"          totalCostPerGrossSales as double,",
-				"          jobGuid as string,",
-				"          jobTitle as string,",
-				"          jobCode as string,",
-				"          employeeGuid as string,",
-				"          employeeFirstName as string,",
-				"          employeeLastName as string,",
-				"          employeeChosenName as string,",
-				"          restaurantName as string,",
-				"          restaurantLocationName as string,",
-				"          restaurantLocationCode as string,",
-				"          ExtractionTime as string",
-				"     ),",
-				"     allowSchemaDrift: true,",
-				"     validateSchema: false,",
-				"     ignoreNoFilesFound: false,",
-				"     documentForm: 'documentPerLine') ~> source1"
+				""
 			]
 		}
 	}
