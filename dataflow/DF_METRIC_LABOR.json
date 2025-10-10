@@ -1,0 +1,127 @@
+{
+	"name": "DF_METRIC_LABOR",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "metricbyemp",
+						"type": "DatasetReference"
+					},
+					"name": "metricbyemp"
+				},
+				{
+					"dataset": {
+						"referenceName": "metricbyjob",
+						"type": "DatasetReference"
+					},
+					"name": "metricbyjob"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "outputemp",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "select1"
+				},
+				{
+					"name": "filter1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          restaurantGuid as string,",
+				"          businessDate as integer,",
+				"          regularHours as double,",
+				"          overtimeHours as double,",
+				"          totalHours as double,",
+				"          regularCost as double,",
+				"          overtimeCost as double,",
+				"          totalCost as double,",
+				"          netSalesAmount as string,",
+				"          grossSalesAmount as string,",
+				"          netSalesPerEmployeeHour as string,",
+				"          grossSalesPerEmployeeHour as string,",
+				"          totalCostPerNetSales as double,",
+				"          totalCostPerGrossSales as double,",
+				"          jobGuid as string,",
+				"          jobTitle as string,",
+				"          jobCode as string,",
+				"          employeeGuid as string,",
+				"          employeeFirstName as string,",
+				"          employeeLastName as string,",
+				"          employeeChosenName as string,",
+				"          restaurantName as string,",
+				"          restaurantLocationName as string,",
+				"          restaurantLocationCode as string,",
+				"          ExtractionTime as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     documentForm: 'documentPerLine') ~> metricbyemp",
+				"source(output(",
+				"          restaurantGuid as string,",
+				"          businessDate as integer,",
+				"          regularHours as double,",
+				"          overtimeHours as double,",
+				"          totalHours as double,",
+				"          regularCost as double,",
+				"          overtimeCost as double,",
+				"          totalCost as double,",
+				"          netSalesAmount as string,",
+				"          grossSalesAmount as string,",
+				"          netSalesPerEmployeeHour as string,",
+				"          grossSalesPerEmployeeHour as string,",
+				"          totalCostPerNetSales as double,",
+				"          totalCostPerGrossSales as double,",
+				"          jobGuid as string,",
+				"          jobTitle as string,",
+				"          jobCode as string,",
+				"          employeeGuid as string,",
+				"          employeeFirstName as string,",
+				"          employeeLastName as string,",
+				"          employeeChosenName as string,",
+				"          restaurantName as string,",
+				"          restaurantLocationName as string,",
+				"          restaurantLocationCode as string,",
+				"          ExtractionTime as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     documentForm: 'documentPerLine') ~> metricbyjob",
+				"metricbyemp select(mapColumn(",
+				"          restaurantGuid,",
+				"          businessDate,",
+				"          regularHours,",
+				"          overtimeHours,",
+				"          totalHours,",
+				"          regularCost,",
+				"          overtimeCost,",
+				"          totalCost,",
+				"          jobTitle,",
+				"          employeeFirstName,",
+				"          employeeLastName,",
+				"          restaurantName,",
+				"          ExtractionTime",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"metricbyemp filter(ERROR_FUNCTION('')) ~> filter1",
+				"filter1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1"
+			]
+		}
+	}
+}
