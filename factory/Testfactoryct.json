@@ -1,0 +1,9 @@
+{
+	"name": "Testfactoryct",
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "42a046d9-be49-4375-b58d-c866ee75b559",
+		"tenantId": "d50ff54a-527a-4b95-8287-ce195ec5e110"
+	}
+}
