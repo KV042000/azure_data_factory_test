@@ -3,11 +3,101 @@
 	"properties": {
 		"type": "MappingDataFlow",
 		"typeProperties": {
-			"sources": [],
-			"sinks": [],
-			"transformations": [],
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "metricbyemp",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "outputemp",
+						"type": "DatasetReference"
+					},
+					"name": "sink1"
+				}
+			],
+			"transformations": [
+				{
+					"name": "Pickthecolumns"
+				},
+				{
+					"name": "filter1"
+				}
+			],
 			"scriptLines": [
-				""
+				"source(output(",
+				"          restaurantGuid as string,",
+				"          businessDate as integer,",
+				"          regularHours as double,",
+				"          overtimeHours as double,",
+				"          totalHours as double,",
+				"          regularCost as double,",
+				"          overtimeCost as double,",
+				"          totalCost as double,",
+				"          netSalesAmount as string,",
+				"          grossSalesAmount as string,",
+				"          netSalesPerEmployeeHour as string,",
+				"          grossSalesPerEmployeeHour as string,",
+				"          totalCostPerNetSales as double,",
+				"          totalCostPerGrossSales as double,",
+				"          jobGuid as string,",
+				"          jobTitle as string,",
+				"          jobCode as string,",
+				"          employeeGuid as string,",
+				"          employeeFirstName as string,",
+				"          employeeLastName as string,",
+				"          employeeChosenName as string,",
+				"          restaurantName as string,",
+				"          restaurantLocationName as string,",
+				"          restaurantLocationCode as string,",
+				"          ExtractionTime as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     documentForm: 'documentPerLine') ~> source1",
+				"source1 select(mapColumn(",
+				"          restaurantGuid,",
+				"          businessDate,",
+				"          regularHours,",
+				"          overtimeHours,",
+				"          totalHours,",
+				"          regularCost,",
+				"          overtimeCost,",
+				"          totalCost,",
+				"          jobTitle,",
+				"          employeeGuid,",
+				"          employeeFirstName,",
+				"          employeeLastName,",
+				"          restaurantName,",
+				"          ExtractionTime",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> Pickthecolumns",
+				"Pickthecolumns filter(regularCost == 0 ",
+				"&& ",
+				"(",
+				"    instr(lower(employeeFirstName), 'am') == 0 &&",
+				"    instr(lower(employeeFirstName), 'pm') == 0 &&",
+				"    instr(lower(employeeFirstName), 'downstairs') == 0 &&",
+				"    instr(lower(employeeFirstName), 'upstairs') == 0 &&",
+				"    instr(lower(employeeFirstName), 'bartender') == 0 &&",
+				"    instr(lower(employeeFirstName), 'online') == 0 &&",
+				"    instr(lower(employeeFirstName), 'catering') == 0 &&",
+				"    instr(lower(employeeFirstName), 'host to go') == 0 &&",
+				"    instr(lower(employeeFirstName), 'midtown') == 0 &&",
+				"    instr(lower(employeeFirstName), 'party') == 0 &&",
+				"    instr(lower(employeeFirstName), 'bar') == 0 ",
+				")) ~> filter1",
+				"filter1 sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink1"
 			]
 		}
 	}
