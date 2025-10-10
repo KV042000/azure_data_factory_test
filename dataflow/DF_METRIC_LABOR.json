@@ -6,36 +6,21 @@
 			"sources": [
 				{
 					"dataset": {
-						"referenceName": "metricbyemp",
-						"type": "DatasetReference"
-					},
-					"name": "metricbyemp"
-				},
-				{
-					"dataset": {
 						"referenceName": "metricbyjob",
 						"type": "DatasetReference"
 					},
 					"name": "metricbyjob"
-				}
-			],
-			"sinks": [
-				{
-					"dataset": {
-						"referenceName": "outputemp",
-						"type": "DatasetReference"
-					},
-					"name": "sink1"
-				}
-			],
-			"transformations": [
-				{
-					"name": "select1"
 				},
 				{
-					"name": "filter1"
+					"dataset": {
+						"referenceName": "metricbyemp",
+						"type": "DatasetReference"
+					},
+					"name": "source1"
 				}
 			],
+			"sinks": [],
+			"transformations": [],
 			"scriptLines": [
 				"source(output(",
 				"          restaurantGuid as string,",
@@ -67,7 +52,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     documentForm: 'documentPerLine') ~> metricbyemp",
+				"     documentForm: 'documentPerLine') ~> metricbyjob",
 				"source(output(",
 				"          restaurantGuid as string,",
 				"          businessDate as integer,",
@@ -98,29 +83,7 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     documentForm: 'documentPerLine') ~> metricbyjob",
-				"metricbyemp select(mapColumn(",
-				"          restaurantGuid,",
-				"          businessDate,",
-				"          regularHours,",
-				"          overtimeHours,",
-				"          totalHours,",
-				"          regularCost,",
-				"          overtimeCost,",
-				"          totalCost,",
-				"          jobTitle,",
-				"          employeeFirstName,",
-				"          employeeLastName,",
-				"          restaurantName,",
-				"          ExtractionTime",
-				"     ),",
-				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> select1",
-				"metricbyemp filter(ERROR_FUNCTION('')) ~> filter1",
-				"filter1 sink(allowSchemaDrift: true,",
-				"     validateSchema: false,",
-				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> sink1"
+				"     documentForm: 'documentPerLine') ~> source1"
 			]
 		}
 	}
