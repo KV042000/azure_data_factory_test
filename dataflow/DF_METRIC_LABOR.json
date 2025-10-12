@@ -9,7 +9,7 @@
 						"referenceName": "metricbyemp",
 						"type": "DatasetReference"
 					},
-					"name": "source1"
+					"name": "Metricbyemp"
 				}
 			],
 			"sinks": [
@@ -23,7 +23,13 @@
 			],
 			"transformations": [
 				{
-					"name": "Pickthecolumns"
+					"name": "Selectcolumns"
+				},
+				{
+					"name": "window1"
+				},
+				{
+					"name": "rownumber1"
 				},
 				{
 					"name": "filter1"
@@ -60,8 +66,8 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
-				"     documentForm: 'documentPerLine') ~> source1",
-				"source1 select(mapColumn(",
+				"     documentForm: 'documentPerLine') ~> Metricbyemp",
+				"Metricbyemp select(mapColumn(",
 				"          restaurantGuid,",
 				"          businessDate,",
 				"          regularHours,",
@@ -78,8 +84,26 @@
 				"          ExtractionTime",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> Pickthecolumns",
-				"Pickthecolumns filter(trim(lower(coalesce(employeeLastName, ''))) != 'bartender' ) ~> filter1",
+				"     skipDuplicateMapOutputs: true) ~> Selectcolumns",
+				"Selectcolumns window(over(restaurantGuid,",
+				"          businessDate,",
+				"          employeeGuid),",
+				"     desc(ExtractionTime, true),",
+				"     Rownum = rowNumber()) ~> window1",
+				"window1 filter(Rownum == 1) ~> rownumber1",
+				"rownumber1 filter(!(\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'bartender' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'ordering' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'bar' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'commons' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'orders' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'host to go' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'host' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'room' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'number' ||\r",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'cart'\r",
+				")\r",
+				") ~> filter1",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     skipDuplicateMapInputs: true,",
