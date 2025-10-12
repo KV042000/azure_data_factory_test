@@ -91,7 +91,7 @@
 				"     desc(ExtractionTime, true),",
 				"     Rownum = rowNumber()) ~> window1",
 				"window1 filter(Rownum == 1) ~> rownumber1",
-				"rownumber1 filter((\r",
+				"rownumber1 filter(!(\r",
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'bartender' ||\r",
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'ordering' ||\r",
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'bar' ||\r",
