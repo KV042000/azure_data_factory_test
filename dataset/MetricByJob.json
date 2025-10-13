@@ -1,0 +1,20 @@
+{
+	"name": "MetricByJob",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "data_4fa48180-af6d-4dfd-95f7-5353a3fb5b6b_5c3a4419-daef-4bc8-80f5-08d036e7fe77.json",
+				"folderPath": "METRICBYJOB",
+				"container": "input"
+			}
+		},
+		"schema": {}
+	}
+}

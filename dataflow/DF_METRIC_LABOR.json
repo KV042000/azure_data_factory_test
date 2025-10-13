@@ -10,6 +10,16 @@
 						"type": "DatasetReference"
 					},
 					"name": "Metricbyemp"
+				},
+				{
+					"dataset": {
+						"referenceName": "MetricByJob",
+						"type": "DatasetReference"
+					},
+					"name": "LaborByJob"
+				},
+				{
+					"name": "LaborByEmp"
 				}
 			],
 			"sinks": [
@@ -67,6 +77,12 @@
 				"     validateSchema: false,",
 				"     ignoreNoFilesFound: false,",
 				"     documentForm: 'documentPerLine') ~> Metricbyemp",
+				"source(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     documentForm: 'documentPerLine') ~> LaborByJob",
+				"source(allowSchemaDrift: true,",
+				"     validateSchema: false) ~> LaborByEmp",
 				"Metricbyemp select(mapColumn(",
 				"          restaurantGuid,",
 				"          businessDate,",
@@ -102,7 +118,10 @@
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'room' ||\r",
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'number' ||\r",
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'cart'\r",
+				"\r",
 				")\r",
+				"\r",
+				"&& !(regularCost == 0 && overtimeCost == 0)\r",
 				") ~> filter1",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
