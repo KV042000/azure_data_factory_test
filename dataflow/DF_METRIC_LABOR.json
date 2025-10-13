@@ -80,6 +80,9 @@
 				},
 				{
 					"name": "KeepAllTheRest"
+				},
+				{
+					"name": "derivedColumn1"
 				}
 			],
 			"scriptLines": [
@@ -281,6 +284,7 @@
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'room' ||",
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'number' ||",
 				"    lower(trim(coalesce(employeeLastName, ''))) == 'cart') ~> KeepAllTheRest",
+				"keeponlineordering derive(jobTitle = \"server\") ~> derivedColumn1",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     skipDuplicateMapInputs: true,",
