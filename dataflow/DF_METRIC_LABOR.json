@@ -71,6 +71,15 @@
 				},
 				{
 					"name": "EmpDeDup"
+				},
+				{
+					"name": "EmpDeDup2"
+				},
+				{
+					"name": "keeponlineordering"
+				},
+				{
+					"name": "KeepAllTheRest"
 				}
 			],
 			"scriptLines": [
@@ -260,6 +269,18 @@
 				"     desc(ExtractionTime, true),",
 				"     Rownum = rowNumber()) ~> ByEmpRowNum",
 				"ByEmpRowNum filter(Rownum == 1) ~> EmpDeDup",
+				"ByEmpRowNum filter(Rownum == 1) ~> EmpDeDup2",
+				"EmpDeDup2 filter(employeeLastName == 'Ordering') ~> keeponlineordering",
+				"EmpDeDup filter(lower(trim(coalesce(employeeLastName, ''))) == 'bartender' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'ordering' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'bar' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'commons' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'orders' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'host to go' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'host' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'room' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'number' ||",
+				"    lower(trim(coalesce(employeeLastName, ''))) == 'cart') ~> KeepAllTheRest",
 				"filter1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     skipDuplicateMapInputs: true,",
